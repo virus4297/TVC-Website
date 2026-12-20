@@ -1,11 +1,7 @@
 import { Component, HostListener } from '@angular/core';
 import { RouterOutlet } from '@angular/router';
-import { Amplify } from 'aws-amplify';
-import outputs from '../../amplify_outputs.json';
 import { NavComponent } from './layout/nav.component';
 import { FooterComponent } from './layout/footer.component';
-
-Amplify.configure(outputs);
 
 @Component({
   selector: 'app-root',
