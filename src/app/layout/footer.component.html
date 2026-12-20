@@ -1,0 +1,38 @@
+<footer class="footer">
+  <div class="container footer-grid">
+    <div class="about">
+      <a routerLink="/" class="brand">
+        <img src="logo no bg.png" alt="" width="32" height="32">
+        <span>The Viral Company</span>
+      </a>
+      <p>Software that takes the admin off trade and small businesses. Built and supported in {{ site.location }}.</p>
+    </div>
+    <div>
+      <h4>Products</h4>
+      <ul>
+        <li><a routerLink="/invoice-reconciliation">Invoice Reconciliation for Xero</a></li>
+        <li><a routerLink="/workTheFlow">workTheFlow</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>Company</h4>
+      <ul>
+        <li><a routerLink="/about">About</a></li>
+        <li><a routerLink="/digital-marketing">Digital marketing guide</a></li>
+        <li><a routerLink="/letslearnscratch">Let's Learn Scratch</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>Contact</h4>
+      <ul>
+        <li><a [href]="'mailto:' + site.email">{{ site.email }}</a></li>
+        <li><a [href]="site.linkedin" target="_blank" rel="noopener">LinkedIn</a></li>
+        <li><a [href]="site.github" target="_blank" rel="noopener">GitHub</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="container bottom">
+    <span>&copy; {{ year }} The Viral Company</span>
+    <span class="fine">Xero is a trademark of Xero Limited. The Viral Company is not affiliated with Xero.</span>
+  </div>
+</footer>

@@ -1,0 +1,40 @@
+.board-window { max-width: 1100px; margin: 0 auto; }
+.board { display: grid; grid-template-columns: repeat(5, minmax(170px, 1fr)); gap: 12px; padding: 18px; overflow-x: auto; }
+.col { background: rgba(255,255,255,.02); border: 1px solid var(--line); border-radius: 12px; padding: 10px; display: flex; flex-direction: column; gap: 8px; min-height: 230px; }
+.col-head { display: flex; justify-content: space-between; align-items: center; font-size: .76rem; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); font-weight: 600; padding: 2px 4px 6px; }
+.count { font-family: var(--mono); background: var(--surface-2); border-radius: 6px; padding: 1px 7px; }
+.job { background: var(--surface-2); border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px; display: flex; flex-direction: column; gap: 2px; font-size: .85rem; }
+.job b { color: var(--ink); font-weight: 600; }
+.job > span { color: var(--muted); font-size: .8rem; }
+.job.today { border-color: rgba(245, 158, 75, .5); box-shadow: 0 0 24px rgba(245, 158, 75, .12); }
+.job-foot { display: flex; align-items: center; gap: 6px; margin-top: 6px; min-height: 22px; }
+.avatar {
+  margin-left: auto; width: 24px; height: 24px; border-radius: 50%; display: grid; place-items: center;
+  font-size: .62rem; font-weight: 700; background: var(--brand-soft); color: var(--brand-2); border: 1px solid rgba(183,148,255,.3);
+}
+.jp-meta .avatar { margin-left: 0; }
+
+.jobpage-body { padding: 22px; }
+.jp-meta { display: flex; gap: 8px; align-items: center; margin-bottom: 16px; }
+.jp-text { font-size: .95rem; line-height: 1.6; border-left: 2px solid var(--brand); padding-left: 14px; }
+.jp-text b { color: var(--ink); }
+.jp-money { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin: 18px 0; }
+.jp-money div { background: var(--surface-2); border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px; }
+.jp-money span { display: block; color: var(--muted); font-size: .75rem; }
+.jp-money b { font-size: .95rem; }
+.jp-log { list-style: none; margin: 0; padding: 0; font-size: .76rem; color: var(--ink-2); }
+.jp-log li { padding: 8px 0; border-top: 1px dashed var(--line); }
+.jp-log span { color: var(--muted); margin-right: 10px; }
+
+@media (max-width: 560px) {
+  .board { padding: 12px; }
+  .jp-money { grid-template-columns: 1fr 1fr; }
+}
+
+.job.moved { animation: pop-in .55s cubic-bezier(.2,.8,.2,1) both, moved-glow 1.6s ease-out; }
+@keyframes moved-glow {
+  0% { border-color: rgba(183, 148, 255, .9); box-shadow: 0 0 0 3px rgba(139, 92, 246, .25), 0 0 30px rgba(139, 92, 246, .35); }
+  100% { box-shadow: none; }
+}
+.col-head .count { transition: background .3s ease; }
+.jp-log li:first-child { animation: pop-in .6s ease both; }

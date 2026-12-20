@@ -1,11 +1,41 @@
 import { Routes } from '@angular/router';
-import { LetslearnscratchComponent } from './letslearnscratch/letslearnscratch.component';
-import { DigitalMarketingComponent } from './digital-marketing/digital-marketing.component';
 
 export const routes: Routes = [
-  { path: '', loadComponent: () => import('./todos/todos.component').then(m => m.TodosComponent) },
-  { path: 'developer', loadComponent: () => import('./developer/developer.component').then(m => m.DeveloperComponent) },
-  { path: 'letslearnscratch', component: LetslearnscratchComponent },
-  { path: 'digital-marketing', component: DigitalMarketingComponent },
-  { path: '**', redirectTo: '' }
+  {
+    path: '',
+    loadComponent: () => import('./home/home.component').then(m => m.HomeComponent),
+  },
+  {
+    path: 'invoice-reconciliation',
+    title: 'Invoice Reconciliation for Xero',
+    data: { description: 'Supplier invoices read from your inbox, matched to Xero purchase orders and checked for errors and price rises. Nothing is written to Xero until you approve.' },
+    loadComponent: () => import('./products/invoice-reconciliation/invoice-reconciliation.component').then(m => m.InvoiceReconciliationComponent),
+  },
+  {
+    path: 'workTheFlow',
+    title: 'workTheFlow job board',
+    data: { description: 'workTheFlow is a job board for trade businesses: every job from first call to paid, Outlook calendar sync, job pages, receipts and tax invoices.' },
+    loadComponent: () => import('./products/work-the-flow/work-the-flow.component').then(m => m.WorkTheFlowComponent),
+  },
+  { path: 'workflow', redirectTo: 'workTheFlow' },
+  {
+    path: 'about',
+    title: 'About',
+    data: { description: 'The Viral Company is a Melbourne software business building automation for trade and small businesses.' },
+    loadComponent: () => import('./about/about.component').then(m => m.AboutComponent),
+  },
+  { path: 'developer', redirectTo: 'about' },
+  {
+    path: 'letslearnscratch',
+    title: "Let's Learn Scratch",
+    data: { description: "Let's Learn Scratch: coding for kids with The Viral Company." },
+    loadComponent: () => import('./letslearnscratch/letslearnscratch.component').then(m => m.LetslearnscratchComponent),
+  },
+  {
+    path: 'digital-marketing',
+    title: 'What is digital marketing?',
+    data: { description: 'A plain-English guide to digital marketing for small businesses.' },
+    loadComponent: () => import('./digital-marketing/digital-marketing.component').then(m => m.DigitalMarketingComponent),
+  },
+  { path: '**', redirectTo: '' },
 ];

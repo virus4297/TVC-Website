@@ -1,0 +1,20 @@
+<header class="nav" [class.scrolled]="scrolled || open">
+  <div class="container nav-inner">
+    <a routerLink="/" class="brand" (click)="close()">
+      <img src="logo no bg.png" alt="" width="36" height="36">
+      <span>The Viral Company</span>
+    </a>
+
+    <button class="menu-btn" type="button" (click)="open = !open"
+            [attr.aria-expanded]="open" aria-controls="site-menu" aria-label="Menu">
+      <span></span><span></span>
+    </button>
+
+    <nav id="site-menu" class="links" [class.open]="open">
+      <a routerLink="/invoice-reconciliation" routerLinkActive="active" (click)="close()">Invoice Reconciliation</a>
+      <a routerLink="/workTheFlow" routerLinkActive="active" (click)="close()">workTheFlow</a>
+      <a routerLink="/about" routerLinkActive="active" (click)="close()">About</a>
+      <a class="btn btn-primary nav-cta" [href]="demoLink" (click)="close()">Book a demo</a>
+    </nav>
+  </div>
+</header>
