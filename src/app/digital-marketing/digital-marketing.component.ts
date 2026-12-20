@@ -1,10 +1,9 @@
 import { Component } from '@angular/core';
-import { NavComponent } from "../nav/nav.component";
 
 @Component({
   selector: 'app-digital-marketing',
   standalone: true,
-  imports: [NavComponent],
+  imports: [],
   templateUrl: './digital-marketing.component.html',
   styleUrl: './digital-marketing.component.css'
 })

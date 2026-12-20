@@ -1,0 +1,149 @@
+<section class="hero hero-bg">
+  <div class="container hero-grid">
+    <div class="hero-copy" reveal>
+      <span class="eyebrow">Automation for trade &amp; small business</span>
+      <h1>Less admin.<br><span class="text-gradient">More real work.</span></h1>
+      <p class="lead">
+        We build software that does the paperwork for you. Supplier invoices matched to Xero
+        while you sleep, and every job tracked from first call to paid.
+      </p>
+      <div class="btn-row">
+        <a class="btn btn-primary" [href]="demoLink">Book a demo</a>
+        <a class="btn btn-ghost" href="#products">See the products</a>
+      </div>
+      <p class="hero-note mono">Works with Xero &middot; Outlook &middot; Microsoft 365</p>
+    </div>
+
+    <div class="feed-wrap" reveal="2"><div class="window feed" aria-label="Example of an overnight invoice run">
+      <div class="window-bar"><i></i><i></i><i></i><span>invoice-run &middot; 4:00 am</span></div>
+      <ol class="feed-list mono">
+        @for (line of feed.slice(0, shown); track $index) {
+          <li [class.done]="line.done">
+            <span class="t">{{ line.t }}</span>
+            <span [innerHTML]="line.html"></span>
+            @if (line.pill) { <span class="pill" [class.pill-ok]="line.kind === 'ok'" [class.pill-warn]="line.kind === 'warn'" [class.pill-bad]="line.kind === 'bad'">{{ line.pill }}</span> }
+          </li>
+        }
+        @if (shown < feed.length) { <li class="cursor"><span class="t"></span><span><span class="blink"></span></span></li> }
+      </ol>
+    </div></div>
+  </div>
+</section>
+
+<section class="stats">
+  <div class="container stats-grid">
+    <div reveal="0"><strong>0</strong><span>changes made in Xero without your approval</span></div>
+    <div reveal="1"><strong><span [countUp]="1"></span> click</strong><span>to review each invoice, with the PDF beside the PO</span></div>
+    <div reveal="2"><strong><span [countUp]="4"></span> am</strong><span>every day, invoices are read and matched for you</span></div>
+    <div reveal="3"><strong><span [countUp]="1"></span> board</strong><span>for every job, from enquiry to paid</span></div>
+  </div>
+</section>
+
+<section class="section" id="products">
+  <div class="container">
+    <div class="section-head" reveal>
+      <span class="eyebrow">Products</span>
+      <h2>Two tools. Hours back every week.</h2>
+      <p>Both were built inside a working Melbourne glazing business, for the jobs that eat up the office's day.</p>
+    </div>
+
+    <div class="products">
+      <a routerLink="/invoice-reconciliation" class="product card" reveal="1">
+        <div class="product-copy">
+          <span class="pill">Invoice Reconciliation for Xero</span>
+          <h3>Supplier invoices, matched to your purchase orders</h3>
+          <p>Reads invoices from your inbox, finds the PO in Xero, checks the maths and the prices, and waits for your one click.</p>
+          <span class="more">Explore <span aria-hidden="true">&rarr;</span></span>
+        </div>
+        <div class="mini mini-recon" aria-hidden="true">
+          <div class="row"><span class="mono">PO-1193</span><span>$66.83</span><span class="pill pill-ok">match</span></div>
+          <div class="row"><span class="mono">PO-1232</span><span>$412.50</span><span class="pill pill-ok">match</span></div>
+          <div class="row"><span class="mono">PO-1137</span><span>$1,208.90</span><span class="pill pill-warn">price</span></div>
+          <div class="row"><span class="mono">&mdash;</span><span>$96.00</span><span class="pill pill-bad">no PO</span></div>
+        </div>
+      </a>
+
+      <a routerLink="/workTheFlow" class="product card" reveal="2">
+        <div class="product-copy">
+          <span class="pill pill-accent">workTheFlow</span>
+          <h3>Every job, from first call to paid, on one board</h3>
+          <p>Drag jobs across the board, keep notes on each one, pull visits from Outlook and print receipts and job sheets.</p>
+          <span class="more">Explore <span aria-hidden="true">&rarr;</span></span>
+        </div>
+        <div class="mini mini-board" aria-hidden="true">
+          <i class="mover"></i>
+          <div class="col"><b>Quoted</b><i></i><i></i></div>
+          <div class="col"><b>Scheduled</b><i></i><i class="hl"></i><i></i></div>
+          <div class="col"><b>Today</b><i class="hl2"></i></div>
+          <div class="col"><b>Paid</b><i></i><i></i></div>
+        </div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<section class="section section-alt">
+  <div class="container">
+    <div class="section-head" reveal>
+      <span class="eyebrow">How it works</span>
+      <h2>Set up for you, on the systems you already use</h2>
+      <p>No new logins for your suppliers, no migration weekend. We connect to what you have and stay on call.</p>
+    </div>
+    <div class="grid-3 steps">
+      <div class="card" reveal="1">
+        <span class="step mono">01</span>
+        <h3>We look at your week</h3>
+        <p>A short call to see where the admin time goes: invoices, quotes, scheduling, chasing payment.</p>
+      </div>
+      <div class="card" reveal="2">
+        <span class="step mono">02</span>
+        <h3>We connect your systems</h3>
+        <p>Xero, Outlook and Microsoft 365, with your suppliers and your job stages. Hosted in Australia.</p>
+      </div>
+      <div class="card" reveal="3">
+        <span class="step mono">03</span>
+        <h3>It runs, you decide</h3>
+        <p>The software does the reading, matching and checking. You approve with a click, and we keep it tuned.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container proof">
+    <div reveal>
+      <span class="eyebrow">Built in the real world</span>
+      <h2>Made with Noble Park Glass</h2>
+      <p class="lead">
+        Both products started on the office desk of a busy Melbourne glazing business. Supplier invoices,
+        quotes, site visits, cash and card jobs: real paperwork, real suppliers, real edge cases.
+      </p>
+      <ul class="check-list">
+        <li>Invoice checks tested on real supplier invoices before they were switched on</li>
+        <li>Every approve and reject is logged with who did it and why</li>
+        <li>Rules that can't read an invoice say so, instead of guessing</li>
+      </ul>
+    </div>
+    <div class="quote card" reveal="2">
+      <p>Your business is not a template. We build around how your office already works, then make the boring parts disappear.</p>
+      <div class="who">
+        <img src="logo no bg.png" alt="" width="44" height="44">
+        <div><b>Viral Panchal</b><span>Founder, The Viral Company</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section final">
+  <div class="container">
+    <div class="cta-band" reveal>
+      <span class="eyebrow">Free 30-minute demo</span>
+      <h2>See it running on your own invoices</h2>
+      <p>Send us a couple of supplier invoices and we'll show you what the software makes of them. No obligation.</p>
+      <div class="btn-row">
+        <a class="btn btn-primary" [href]="demoLink">Book a demo</a>
+        <a class="btn btn-ghost" routerLink="/about">Who's behind this</a>
+      </div>
+    </div>
+  </div>
+</section>

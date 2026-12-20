@@ -1,0 +1,177 @@
+<section class="p-hero hero-bg">
+  <div class="container">
+    <div class="p-hero-copy" reveal>
+      <span class="eyebrow">Invoice Reconciliation for Xero</span>
+      <h1>Supplier invoices, matched to your POs <span class="text-gradient">before you've had coffee.</span></h1>
+      <p class="lead">
+        It reads every supplier invoice that lands in your inbox, finds the purchase order in Xero,
+        checks the maths and the prices, then waits for one click from you. Nothing touches Xero until you say so.
+      </p>
+      <div class="btn-row">
+        <a class="btn btn-primary" [href]="demoLink">Book a demo</a>
+        <a class="btn btn-ghost" href="#how">How it works</a>
+      </div>
+      <p class="meta mono">Xero &middot; Outlook / Microsoft 365 &middot; hosted in Australia</p>
+    </div>
+
+    <div class="window review" aria-label="Example review screen">
+      <div class="window-bar"><i></i><i></i><i></i><span>Review &middot; 1 of 4 waiting</span></div>
+      <div class="review-body">
+        <div class="pdf">
+          <div class="pdf-head"><b>ACME GLASS SUPPLIES</b><span class="mono">TAX INVOICE 10482</span></div>
+          <div class="pdf-line w80"></div><div class="pdf-line w60"></div>
+          <div class="pdf-table">
+            <div><span>6.38 Clear Lam 1200&times;900</span><span class="mono">1.08m²</span><span class="mono">$48.60</span></div>
+            <div><span>Polish edges</span><span class="mono">4.2lm</span><span class="mono">$12.15</span></div>
+            <div class="tot"><span>Total inc GST</span><span></span><span class="mono">$66.83</span></div>
+          </div>
+          <div class="pdf-line w40"></div>
+        </div>
+        <div class="panel">
+          <div class="kv"><span>Purchase order</span><b class="mono">PO-1193</b><span class="pill pill-ok">found in Xero</span></div>
+          <div class="kv"><span>Supplier</span><b>Acme Glass Supplies</b><span class="pill pill-ok">same as PO</span></div>
+          <div class="kv"><span>Invoice total</span><b class="mono">$66.83</b><span class="pill pill-ok">matches PO</span></div>
+          <ul class="checks">
+            <li class="ok">Line maths: units &times; rate = net</li>
+            <li class="ok">Area: qty &times; H &times; W = m² charged</li>
+            <li class="ok">Lines add up, GST is 10%</li>
+            <li class="warn">Clear Lam rate 12% above last order</li>
+          </ul>
+          <div class="actions">
+            <button class="btn btn-primary" type="button" tabindex="-1">Approve</button>
+            <button class="btn btn-ghost" type="button" tabindex="-1">Correct amount</button>
+            <button class="btn btn-ghost" type="button" tabindex="-1">Reject</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section section-alt" id="how">
+  <div class="container">
+    <div class="section-head" reveal>
+      <span class="eyebrow">How it works</span>
+      <h2>From inbox to Xero in five steps</h2>
+      <p>Your suppliers keep emailing invoices exactly as they do now. The software does the rest overnight.</p>
+    </div>
+    <div class="flow">
+      <div class="flow-step card" reveal="1"><span class="n">01</span><h3>Collect</h3><p>Picks up new invoice PDFs from your accounts inbox, only from suppliers you list.</p></div>
+      <div class="flow-step card" reveal="2"><span class="n">02</span><h3>Read</h3><p>AI document reading pulls out the PO number, lines, totals and GST.</p></div>
+      <div class="flow-step card" reveal="3"><span class="n">03</span><h3>Match</h3><p>Finds the PO in Xero, from the invoice, its reference or even the email subject.</p></div>
+      <div class="flow-step card" reveal="4"><span class="n">04</span><h3>Check</h3><p>Maths, area, GST, totals against the PO, price rises, resends and duplicates.</p></div>
+      <div class="flow-step card" reveal="5"><span class="n">05</span><h3>You approve</h3><p>One click adds a reconciliation line to the PO. Existing lines are never touched.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="section-head" reveal>
+      <span class="eyebrow">What you get</span>
+      <h2>Catches the mistakes your suppliers make</h2>
+    </div>
+    <div class="grid-3">
+      <div class="card feature" reveal="6">
+        <div class="icon-badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="2" width="16" height="20" rx="2"/><path d="M8 6h8M8 10h8M8 14h4M14 18h2"/></svg></div>
+        <h3>Arithmetic checks</h3>
+        <p>Wrong rate, wrong area, lines that don't add up, GST that isn't 10%. Flagged before you pay.</p>
+      </div>
+      <div class="card feature" reveal="1">
+        <div class="icon-badge accent"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17l6-6 4 4 8-8"/><path d="M14 7h7v7"/></svg></div>
+        <h3>Price watch</h3>
+        <p>Tells you when a supplier charges more than last time, and when another supplier had the same product cheaper.</p>
+      </div>
+      <div class="card feature" reveal="2">
+        <div class="icon-badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M4 16V5a1 1 0 0 1 1-1h11"/></svg></div>
+        <h3>Duplicate guard</h3>
+        <p>Resent invoices, remakes on the same PO and invoices already reconciled are caught, never written twice.</p>
+      </div>
+      <div class="card feature" reveal="3">
+        <div class="icon-badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M12 4v16"/></svg></div>
+        <h3>Side-by-side review</h3>
+        <p>The PDF next to what was read and the live Xero PO. Approve, fix the amount or reject, then on to the next.</p>
+      </div>
+      <div class="card feature" reveal="4">
+        <div class="icon-badge accent"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16v16H4z"/><path d="m4 7 8 6 8-6"/></svg></div>
+        <h3>Morning email, weekly digest</h3>
+        <p>A short email when something is waiting, and a weekly summary of what was approved, pending and flagged.</p>
+      </div>
+      <div class="card feature" reveal="5">
+        <div class="icon-badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></div>
+        <h3>You stay in control</h3>
+        <p>Nothing is written to Xero without a person approving it. Every decision is logged with who and why.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section section-alt">
+  <div class="container split">
+    <div reveal>
+      <span class="eyebrow">Honest by design</span>
+      <h2>When it isn't sure, it says so</h2>
+      <p class="lead">An invoice layout the rules don't recognise gets flagged for a person, never guessed at. Before any new check goes live it's tested against real invoices for false alarms.</p>
+      <ul class="check-list">
+        <li>Works with any supplier who emails a PDF invoice</li>
+        <li>Supplier list you can change without calling us</li>
+        <li>Invoices without a Xero PO are listed for you to handle</li>
+        <li>An off switch that stops scanning instantly</li>
+      </ul>
+    </div>
+    <div class="window digest" aria-label="Example weekly digest">
+      <div class="window-bar"><i></i><i></i><i></i><span>Weekly digest &middot; Tue 8:00 am</span></div>
+      <div class="digest-body">
+        <div class="digest-stats">
+          <div><b>31</b><span>approved</span></div>
+          <div><b>3</b><span>waiting</span></div>
+          <div><b>2</b><span>flagged</span></div>
+        </div>
+        <div class="digest-row"><span class="mono">INV 77310</span><span>Lines don't add up to subtotal</span><span class="pill pill-bad">flagged</span></div>
+        <div class="digest-row"><span class="mono">INV 9024</span><span>No purchase order in Xero</span><span class="pill pill-warn">manual</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="section-head" reveal><span class="eyebrow">Questions</span><h2>Good to know</h2></div>
+    <div class="faq" reveal>
+      <details open>
+        <summary>Do my suppliers need to change anything?</summary>
+        <p>No. They keep emailing invoices to the same address. We read what they already send.</p>
+      </details>
+      <details>
+        <summary>What does it write to Xero?</summary>
+        <p>When you approve, it adds one reconciliation line to the matching purchase order, for example "Auto reconciled from Acme Glass Invoice 10482". Existing lines are never changed.</p>
+      </details>
+      <details>
+        <summary>What if it reads an invoice wrong?</summary>
+        <p>You see every invoice before it reaches Xero, with the PDF on screen. You can correct the amount or reject it with a reason, and those decisions are used to tune it.</p>
+      </details>
+      <details>
+        <summary>Where does my data live?</summary>
+        <p>The service runs on Microsoft Azure in Australia. It only reads the inbox and suppliers you choose, and only the Xero permissions it needs.</p>
+      </details>
+      <details>
+        <summary>How is it priced?</summary>
+        <p>Every setup is built around your suppliers and your Xero, so it's priced to suit. Email us and we'll talk it through.</p>
+      </details>
+    </div>
+  </div>
+</section>
+
+<section class="section final">
+  <div class="container">
+    <div class="cta-band" reveal>
+      <span class="eyebrow">Free demo</span>
+      <h2>Stop typing invoices into Xero</h2>
+      <p>Forward us two or three recent supplier invoices and we'll show you exactly what the software would do with them.</p>
+      <div class="btn-row">
+        <a class="btn btn-primary" [href]="demoLink">Book a demo</a>
+        <a class="btn btn-ghost" routerLink="/workTheFlow">See workTheFlow</a>
+      </div>
+    </div>
+  </div>
+</section>

@@ -1,10 +1,9 @@
 import { Component } from '@angular/core';
-import { NavComponent } from "../nav/nav.component";
 
 @Component({
   selector: 'app-letslearnscratch',
   standalone: true,
-  imports: [NavComponent],
+  imports: [],
   templateUrl: './letslearnscratch.component.html',
   styleUrl: './letslearnscratch.component.css'
 })
