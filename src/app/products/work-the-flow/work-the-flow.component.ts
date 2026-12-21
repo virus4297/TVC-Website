@@ -25,7 +25,7 @@ export class WorkTheFlowComponent implements OnInit, OnDestroy {
     { name: 'Splashback', where: 'Clayton', col: 1 },
     { name: 'Mirror wall', where: 'Keysborough', col: 1 },
     { name: 'Pool fence', where: 'Berwick', col: 2, who: 'AK' },
-    { name: 'Shopfront reglaze', where: 'Noble Park', col: 2, who: 'JS' },
+    { name: 'Shopfront reglaze', where: 'Cheltenham', col: 2, who: 'JS' },
     { name: 'Double glazing', where: 'Mulgrave', col: 3, who: 'AK', tag: 'due' },
     { name: 'Sliding door', where: 'Rowville', col: 4, tag: 'cash' },
   ] as Job[]).map(j => ({ ...j, key: j.name }));
