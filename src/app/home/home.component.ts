@@ -2,14 +2,13 @@ import { Component, OnDestroy, OnInit } from '@angular/core';
 import { RouterModule } from '@angular/router';
 import { mailto } from '../site.config';
 import { RevealDirective } from '../motion/reveal.directive';
-import { CountUpDirective } from '../motion/count-up.directive';
 
 interface FeedLine { t: string; html: string; pill?: string; kind?: 'ok' | 'warn' | 'bad'; done?: boolean; }
 
 @Component({
   selector: 'app-home',
   standalone: true,
-  imports: [RouterModule, RevealDirective, CountUpDirective],
+  imports: [RouterModule, RevealDirective],
   templateUrl: './home.component.html',
   styleUrl: './home.component.css',
 })
