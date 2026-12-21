@@ -17,14 +17,13 @@
     <div class="feed-wrap" reveal="2"><div class="window feed" aria-label="Example of an overnight invoice run">
       <div class="window-bar"><i></i><i></i><i></i><span>invoice-run &middot; 4:00 am</span></div>
       <ol class="feed-list mono">
-        @for (line of feed.slice(0, shown); track $index) {
-          <li [class.done]="line.done">
+        @for (line of feed; track line.t; let i = $index) {
+          <li [class.done]="line.done" [class.hidden]="i >= shown" [attr.aria-hidden]="i >= shown">
             <span class="t">{{ line.t }}</span>
             <span [innerHTML]="line.html"></span>
             @if (line.pill) { <span class="pill" [class.pill-ok]="line.kind === 'ok'" [class.pill-warn]="line.kind === 'warn'" [class.pill-bad]="line.kind === 'bad'">{{ line.pill }}</span> }
           </li>
         }
-        @if (shown < feed.length) { <li class="cursor"><span class="t"></span><span><span class="blink"></span></span></li> }
       </ol>
     </div></div>
   </div>
@@ -33,9 +32,9 @@
 <section class="stats">
   <div class="container stats-grid">
     <div reveal="0"><strong>0</strong><span>changes made in Xero without your approval</span></div>
-    <div reveal="1"><strong><span [countUp]="1"></span> click</strong><span>to review each invoice, with the PDF beside the PO</span></div>
-    <div reveal="2"><strong><span [countUp]="4"></span> am</strong><span>every day, invoices are read and matched for you</span></div>
-    <div reveal="3"><strong><span [countUp]="1"></span> board</strong><span>for every job, from enquiry to paid</span></div>
+    <div reveal="1"><strong>1 click</strong><span>to review each invoice, with the PDF beside the PO</span></div>
+    <div reveal="2"><strong>4 am</strong><span>every day, invoices are read and matched for you</span></div>
+    <div reveal="3"><strong>1 board</strong><span>for every job, from enquiry to paid</span></div>
   </div>
 </section>
 
