@@ -12,12 +12,14 @@ export const routes: Routes = [
     loadComponent: () => import('./products/invoice-reconciliation/invoice-reconciliation.component').then(m => m.InvoiceReconciliationComponent),
   },
   {
-    path: 'workTheFlow',
-    title: 'workTheFlow job board for glaziers',
-    data: { description: 'workTheFlow is a job board for glass, glazing and other trade businesses: every job from first call to paid, Outlook calendar sync, job pages, receipts and tax invoices.' },
+    path: 'hublink',
+    title: 'HubLink job board for glaziers',
+    data: { description: 'HubLink is a job board for glass, glazing and other trade businesses: every job from first call to paid, Outlook calendar sync, job pages, receipts and tax invoices.' },
     loadComponent: () => import('./products/work-the-flow/work-the-flow.component').then(m => m.WorkTheFlowComponent),
   },
-  { path: 'workflow', redirectTo: 'workTheFlow' },
+  // Old addresses from before the rename to HubLink.
+  { path: 'workTheFlow', redirectTo: 'hublink' },
+  { path: 'workflow', redirectTo: 'hublink' },
   {
     path: 'about',
     title: 'About',
