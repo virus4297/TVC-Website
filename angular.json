@@ -21,6 +21,8 @@
             ],
             "tsConfig": "tsconfig.app.json",
             "assets": [
+              "src/robots.txt",
+              "src/sitemap.txt",
               "src/favicon.svg",
               "src/favicon-32x32.png",
               "src/favicon.ico",
@@ -88,8 +90,8 @@
             ],
             "tsConfig": "tsconfig.spec.json",
             "assets": [
-              "logo no bg.png",
-              "detailed logo.jpg",
+              "src/logo no bg.png",
+              "src/detailed logo.jpg",
               "src/favicon.svg",
               "src/assets"
             ],
