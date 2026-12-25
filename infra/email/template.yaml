@@ -1,0 +1,250 @@
+AWSTemplateFormatVersion: '2010-09-09'
+Description: Receives mail for the domain with Amazon SES and forwards it to an existing inbox.
+
+Parameters:
+  DomainName:
+    Type: String
+    Default: theviralcompany.com.au
+  Mailbox:
+    Type: String
+    Default: hello
+    Description: The part before the @.
+  ForwardTo:
+    Type: String
+    NoEcho: true
+    Description: Inbox that receives the mail.
+  HostedZoneId:
+    Type: AWS::Route53::HostedZone::Id
+
+Resources:
+  DomainIdentity:
+    Type: AWS::SES::EmailIdentity
+    Properties:
+      EmailIdentity: !Ref DomainName
+
+  # While SES is in sandbox mode it only sends to verified addresses.
+  # Creating this sends a confirmation link to the inbox.
+  ForwardToIdentity:
+    Type: AWS::SES::EmailIdentity
+    Properties:
+      EmailIdentity: !Ref ForwardTo
+
+  DkimRecord1:
+    Type: AWS::Route53::RecordSet
+    Properties:
+      HostedZoneId: !Ref HostedZoneId
+      Name: !GetAtt DomainIdentity.DkimDNSTokenName1
+      Type: CNAME
+      TTL: '3600'
+      ResourceRecords: [!GetAtt DomainIdentity.DkimDNSTokenValue1]
+  DkimRecord2:
+    Type: AWS::Route53::RecordSet
+    Properties:
+      HostedZoneId: !Ref HostedZoneId
+      Name: !GetAtt DomainIdentity.DkimDNSTokenName2
+      Type: CNAME
+      TTL: '3600'
+      ResourceRecords: [!GetAtt DomainIdentity.DkimDNSTokenValue2]
+  DkimRecord3:
+    Type: AWS::Route53::RecordSet
+    Properties:
+      HostedZoneId: !Ref HostedZoneId
+      Name: !GetAtt DomainIdentity.DkimDNSTokenName3
+      Type: CNAME
+      TTL: '3600'
+      ResourceRecords: [!GetAtt DomainIdentity.DkimDNSTokenValue3]
+  DmarcRecord:
+    Type: AWS::Route53::RecordSet
+    Properties:
+      HostedZoneId: !Ref HostedZoneId
+      Name: !Sub _dmarc.${DomainName}
+      Type: TXT
+      TTL: '3600'
+      ResourceRecords: ['"v=DMARC1; p=none;"']
+  MxRecord:
+    Type: AWS::Route53::RecordSet
+    DependsOn: ReceiptRule
+    Properties:
+      HostedZoneId: !Ref HostedZoneId
+      Name: !Ref DomainName
+      Type: MX
+      TTL: '300'
+      ResourceRecords: [!Sub '10 inbound-smtp.${AWS::Region}.amazonaws.com']
+
+  MailBucket:
+    Type: AWS::S3::Bucket
+    DeletionPolicy: Retain
+    UpdateReplacePolicy: Retain
+    Properties:
+      BucketEncryption:
+        ServerSideEncryptionConfiguration:
+          - ServerSideEncryptionByDefault: {SSEAlgorithm: AES256}
+      PublicAccessBlockConfiguration:
+        BlockPublicAcls: true
+        BlockPublicPolicy: true
+        IgnorePublicAcls: true
+        RestrictPublicBuckets: true
+      LifecycleConfiguration:
+        Rules:
+          - {Id: expire, Status: Enabled, ExpirationInDays: 30}
+  MailBucketPolicy:
+    Type: AWS::S3::BucketPolicy
+    Properties:
+      Bucket: !Ref MailBucket
+      PolicyDocument:
+        Version: '2012-10-17'
+        Statement:
+          - Effect: Allow
+            Principal: {Service: ses.amazonaws.com}
+            Action: s3:PutObject
+            Resource: !Sub ${MailBucket.Arn}/inbound/*
+            Condition:
+              StringEquals:
+                AWS:SourceAccount: !Ref AWS::AccountId
+                AWS:SourceArn: !Sub arn:aws:ses:${AWS::Region}:${AWS::AccountId}:receipt-rule-set/${AWS::StackName}:receipt-rule/${AWS::StackName}-forward
+
+  ForwarderRole:
+    Type: AWS::IAM::Role
+    Properties:
+      AssumeRolePolicyDocument:
+        Version: '2012-10-17'
+        Statement:
+          - Effect: Allow
+            Principal: {Service: lambda.amazonaws.com}
+            Action: sts:AssumeRole
+      ManagedPolicyArns:
+        - arn:aws:iam::aws:policy/service-role/AWSLambdaBasicExecutionRole
+      Policies:
+        - PolicyName: forward-mail
+          PolicyDocument:
+            Version: '2012-10-17'
+            Statement:
+              - Effect: Allow
+                Action: s3:GetObject
+                Resource: !Sub ${MailBucket.Arn}/inbound/*
+              - Effect: Allow
+                Action: [ses:SendEmail, ses:SendRawEmail]
+                Resource: !Sub arn:aws:ses:${AWS::Region}:${AWS::AccountId}:identity/*
+
+  Forwarder:
+    Type: AWS::Lambda::Function
+    Properties:
+      Runtime: python3.13
+      Handler: index.handler
+      Role: !GetAtt ForwarderRole.Arn
+      Timeout: 60
+      MemorySize: 512
+      Environment:
+        Variables:
+          BUCKET: !Ref MailBucket
+          SENDER: !Sub ${Mailbox}@${DomainName}
+          FORWARD_TO: !Ref ForwardTo
+      Code:
+        ZipFile: |
+          import os
+          from email import message_from_bytes, policy
+          from email.header import Header, decode_header, make_header
+          from email.utils import formataddr, getaddresses, parseaddr
+
+          import boto3
+
+          # Leaves the body exactly as it arrived.
+          RAW = policy.compat32.clone(mangle_from_=False, linesep="\r\n")
+          MARK = "X-TVC-Forwarded"
+
+
+          def text(value):
+              value = " ".join(str(value or "").split())
+              try:
+                  return str(make_header(decode_header(value)))
+              except (LookupError, ValueError):
+                  return value
+
+
+          def rewrite(raw, sender, spam):
+              """Return the message re-addressed from our domain, or None to skip it."""
+              msg = message_from_bytes(raw, policy=RAW)
+              name, address = parseaddr(" ".join(str(msg["From"] or "").split()))
+              if msg[MARK] or address.lower().endswith("amazonses.com"):
+                  return None  # our own mail or its bounces: avoid a loop
+
+              replies = " ".join(str(msg["Reply-To"] or msg["From"] or "").split())
+              reply_to = ", ".join(a for _, a in getaddresses([replies]) if a)
+              subject = text(msg["Subject"])
+              drop = {"from", "reply-to", "sender", "return-path", "bcc",
+                      "dkim-signature", "message-id"}
+              for key in set(msg.keys()):
+                  if key.lower() in drop or key.lower().startswith("x-ses-"):
+                      del msg[key]
+
+              shown = " ".join(text(name).split()) or address or "Unknown"
+              msg["From"] = formataddr((f"{shown} (via {sender.split('@')[0]}@)", sender))
+              if reply_to:
+                  msg["Reply-To"] = reply_to
+              msg[MARK] = "1"
+              if spam:
+                  del msg["Subject"]
+                  msg["Subject"] = Header(f"[Possible spam] {subject}", "utf-8")
+              return msg.as_bytes()
+
+
+          def handler(event, context):
+              ses = event["Records"][0]["ses"]
+              message_id = ses["mail"]["messageId"]
+              verdict = lambda key: ses["receipt"].get(key, {}).get("status")
+              if verdict("virusVerdict") == "FAIL":
+                  print("Not forwarded, virus found:", message_id)
+                  return
+              raw = boto3.client("s3").get_object(
+                  Bucket=os.environ["BUCKET"], Key=f"inbound/{message_id}"
+              )["Body"].read()
+              sender = os.environ["SENDER"]
+              data = rewrite(raw, sender, verdict("spamVerdict") == "FAIL")
+              if data is None:
+                  print("Not forwarded, would loop:", message_id)
+                  return
+              boto3.client("sesv2").send_email(
+                  FromEmailAddress=sender,
+                  Destination={"ToAddresses": [os.environ["FORWARD_TO"]]},
+                  Content={"Raw": {"Data": data}},
+              )
+              print("Forwarded:", message_id)
+  ForwarderLogs:
+    Type: AWS::Logs::LogGroup
+    Properties:
+      LogGroupName: !Sub /aws/lambda/${Forwarder}
+      RetentionInDays: 30
+  AllowSesInvoke:
+    Type: AWS::Lambda::Permission
+    Properties:
+      FunctionName: !Ref Forwarder
+      Action: lambda:InvokeFunction
+      Principal: ses.amazonaws.com
+      SourceAccount: !Ref AWS::AccountId
+      SourceArn: !Sub arn:aws:ses:${AWS::Region}:${AWS::AccountId}:receipt-rule-set/${AWS::StackName}:receipt-rule/${AWS::StackName}-forward
+
+  RuleSet:
+    Type: AWS::SES::ReceiptRuleSet
+    Properties:
+      RuleSetName: !Ref AWS::StackName
+  ReceiptRule:
+    Type: AWS::SES::ReceiptRule
+    DependsOn: [MailBucketPolicy, AllowSesInvoke]
+    Properties:
+      RuleSetName: !Ref RuleSet
+      Rule:
+        Name: !Sub ${AWS::StackName}-forward
+        Enabled: true
+        ScanEnabled: true
+        Recipients: [!Sub '${Mailbox}@${DomainName}']
+        Actions:
+          - S3Action: {BucketName: !Ref MailBucket, ObjectKeyPrefix: inbound/}
+          - LambdaAction: {FunctionArn: !GetAtt Forwarder.Arn, InvocationType: Event}
+
+Outputs:
+  RuleSetName:
+    Value: !Ref RuleSet
+  FunctionName:
+    Value: !Ref Forwarder
+  BucketName:
+    Value: !Ref MailBucket
