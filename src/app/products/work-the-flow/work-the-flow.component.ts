@@ -15,7 +15,7 @@ const COLUMNS = ['Enquiry', 'Quoted', 'Scheduled', 'Today', 'Awaiting payment'];
   styleUrls: ['../product.css', './work-the-flow.component.css'],
 })
 export class WorkTheFlowComponent implements OnInit, OnDestroy {
-  demoLink = mailto('workTheFlow demo');
+  demoLink = mailto('HubLink demo');
   columns = COLUMNS;
 
   // Example board for the hero illustration (made-up jobs). Cards move along on a loop.
