@@ -37,5 +37,11 @@ export const routes: Routes = [
     data: { description: 'A plain-English guide to digital marketing for small businesses.' },
     loadComponent: () => import('./digital-marketing/digital-marketing.component').then(m => m.DigitalMarketingComponent),
   },
+  {
+    path: 'privacy',
+    title: 'Privacy and cookies',
+    data: { description: 'How The Viral Company website uses cookies and Google Analytics, and what happens when you email us.' },
+    loadComponent: () => import('./privacy/privacy.component').then(m => m.PrivacyComponent),
+  },
   { path: '**', redirectTo: '' },
 ];
