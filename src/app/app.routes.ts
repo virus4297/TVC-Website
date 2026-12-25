@@ -8,20 +8,22 @@ export const routes: Routes = [
   {
     path: 'invoice-reconciliation',
     title: 'Invoice Reconciliation for Xero',
-    data: { description: 'Supplier invoices read from your inbox, matched to Xero purchase orders and checked for errors and price rises. Nothing is written to Xero until you approve.' },
+    data: { description: 'Glass and other supplier invoices read from your inbox, matched to Xero purchase orders and checked for errors and price rises. Nothing is written to Xero until you approve.' },
     loadComponent: () => import('./products/invoice-reconciliation/invoice-reconciliation.component').then(m => m.InvoiceReconciliationComponent),
   },
   {
-    path: 'workTheFlow',
-    title: 'workTheFlow job board',
-    data: { description: 'workTheFlow is a job board for trade businesses: every job from first call to paid, Outlook calendar sync, job pages, receipts and tax invoices.' },
+    path: 'hublink',
+    title: 'HubLink job board for glaziers',
+    data: { description: 'HubLink is a job board for glass, glazing and other trade businesses: every job from first call to paid, Outlook calendar sync, job pages, receipts and tax invoices.' },
     loadComponent: () => import('./products/work-the-flow/work-the-flow.component').then(m => m.WorkTheFlowComponent),
   },
-  { path: 'workflow', redirectTo: 'workTheFlow' },
+  // Old addresses from before the rename to HubLink.
+  { path: 'workTheFlow', redirectTo: 'hublink' },
+  { path: 'workflow', redirectTo: 'hublink' },
   {
     path: 'about',
     title: 'About',
-    data: { description: 'The Viral Company is a Melbourne software business building automation for trade and small businesses.' },
+    data: { description: 'The Viral Company is a Melbourne software business building automation for glass and glazing businesses, run by a developer with three years as a glazier.' },
     loadComponent: () => import('./about/about.component').then(m => m.AboutComponent),
   },
   { path: 'developer', redirectTo: 'about' },

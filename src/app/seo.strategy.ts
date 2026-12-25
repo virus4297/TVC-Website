@@ -3,7 +3,7 @@ import { Meta, Title } from '@angular/platform-browser';
 import { RouterStateSnapshot, TitleStrategy } from '@angular/router';
 
 const DEFAULT_DESCRIPTION =
-  'The Viral Company builds automation for trade and small businesses: Invoice Reconciliation for Xero and the workTheFlow job board.';
+  'Software for glass, glazing and window businesses in Australia: Invoice Reconciliation for Xero and the HubLink job board. Built by a developer with three years as a glazier.';
 
 /** Sets the page title and meta description from each route. */
 @Injectable({ providedIn: 'root' })
@@ -14,7 +14,7 @@ export class SeoStrategy extends TitleStrategy {
 
   override updateTitle(snapshot: RouterStateSnapshot): void {
     const title = this.buildTitle(snapshot);
-    this.title.setTitle(title ? `${title} | The Viral Company` : 'The Viral Company | Automation for trade and small business');
+    this.title.setTitle(title ? `${title} | The Viral Company` : 'Automation for glass and glazing businesses | The Viral Company');
 
     let route = snapshot.root;
     while (route.firstChild) route = route.firstChild;
