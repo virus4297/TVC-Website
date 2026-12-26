@@ -4,8 +4,8 @@
       <span class="eyebrow">Invoice Reconciliation for Xero</span>
       <h1>Supplier invoices, matched to your POs <span class="text-gradient">before you've had coffee.</span></h1>
       <p class="lead">
-        Built for glass and glazing businesses. It reads every supplier invoice that lands in your inbox, finds the purchase order in Xero,
-        checks the maths and the prices, then waits for one click from you. Nothing touches Xero until you say so.
+        Built by a former glazier for glass and glazing businesses. It reads the supplier invoices that land in your inbox, finds the purchase order
+        in Xero, and checks for wrong m², price rises and duplicates. Nothing changes in Xero until you approve it.
       </p>
       <div class="btn-row">
         <a class="btn btn-primary" [href]="demoLink">Book a demo</a>
@@ -52,7 +52,7 @@
   <div class="container">
     <div class="section-head" reveal>
       <span class="eyebrow">How it works</span>
-      <h2>From inbox to Xero in five steps</h2>
+      <h2>From inbox to approved in five steps</h2>
       <p>Your suppliers keep emailing invoices exactly as they do now. The software does the rest overnight.</p>
     </div>
     <div class="flow">
@@ -69,7 +69,7 @@
   <div class="container">
     <div class="section-head" reveal>
       <span class="eyebrow">What you get</span>
-      <h2>Catches the mistakes your suppliers make</h2>
+      <h2>Checks what your suppliers charge you</h2>
     </div>
     <div class="grid-3">
       <div class="card feature" reveal="6">
@@ -110,8 +110,8 @@
   <div class="container split">
     <div reveal>
       <span class="eyebrow">Honest by design</span>
-      <h2>When it isn't sure, it says so</h2>
-      <p class="lead">An invoice layout the rules don't recognise gets flagged for a person, never guessed at. Before any new check goes live it's tested against real invoices for false alarms.</p>
+      <h2>When it can't check something, it doesn't guess</h2>
+      <p class="lead">If the rules can't read an invoice's layout, they raise no checks on it, and you still review it yourself before anything is approved. Before any new check goes live it's tested against real invoices for false alarms.</p>
       <ul class="check-list">
         <li>Works with any supplier who emails a PDF invoice</li>
         <li>Supplier list you can change without calling us</li>
@@ -136,6 +136,34 @@
 
 <section class="section">
   <div class="container">
+    <div class="section-head" reveal>
+      <span class="eyebrow">Is it for you?</span>
+      <h2>Made for glass businesses with an office</h2>
+    </div>
+    <div class="grid-2">
+      <div class="card" reveal="1">
+        <h3>A good fit if</h3>
+        <ul class="check-list">
+          <li>You raise purchase orders in Xero</li>
+          <li>You get a steady stream of invoices from several suppliers</li>
+          <li>Someone in the office checks them against the orders</li>
+          <li>Your invoices arrive by email, in Outlook or Microsoft 365</li>
+        </ul>
+      </div>
+      <div class="card" reveal="2">
+        <h3>Probably not yet if</h3>
+        <ul class="cross-list">
+          <li>You work on your own and only get a few invoices a month</li>
+          <li>You don't use purchase orders</li>
+          <li>Your accounts aren't in Xero</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section section-alt">
+  <div class="container">
     <div class="section-head" reveal><span class="eyebrow">Questions</span><h2>Good to know</h2></div>
     <div class="faq" reveal>
       <details open>
@@ -144,11 +172,15 @@
       </details>
       <details>
         <summary>What does it write to Xero?</summary>
-        <p>When you approve, it adds one reconciliation line to the matching purchase order, for example "Auto reconciled from Acme Glass Invoice 10482". Existing lines are never changed.</p>
+        <p>When you approve, it adds one reconciliation line to the matching purchase order, for example "Auto reconciled from Acme Glass Invoice 10482". Existing lines are never changed. It doesn't create the bill, so you still enter that the way you do now.</p>
       </details>
       <details>
         <summary>What if it reads an invoice wrong?</summary>
         <p>You see every invoice before it reaches Xero, with the PDF on screen. You can correct the amount or reject it with a reason, and those decisions are used to tune it.</p>
+      </details>
+      <details>
+        <summary>What if it stops, or you're away?</summary>
+        <p>You can go back to checking invoices by hand at any time. Your invoices stay in your own inbox and your purchase orders stay in Xero. The software only reads the inbox, so it never moves or deletes your email.</p>
       </details>
       <details>
         <summary>Where does my data live?</summary>
@@ -166,7 +198,7 @@
   <div class="container">
     <div class="cta-band" reveal>
       <span class="eyebrow">Free demo</span>
-      <h2>Stop typing invoices into Xero</h2>
+      <h2>See it check your own invoices</h2>
       <p>Forward us two or three recent supplier invoices and we'll show you exactly what the software would do with them.</p>
       <div class="btn-row">
         <a class="btn btn-primary" [href]="demoLink">Book a demo</a>

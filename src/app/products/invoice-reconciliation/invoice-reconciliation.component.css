@@ -69,3 +69,10 @@
 
 .flow-step .n { position: relative; }
 .flow-step:hover .n { color: var(--brand-2); }
+
+.cross-list { list-style: none; padding: 0; margin: 0; }
+.cross-list li { position: relative; padding-left: 30px; margin-bottom: 11px; color: var(--ink-2); }
+.cross-list li::before { content: "\2013"; position: absolute; left: 5px; color: var(--muted); }
+
+/* The checks start hidden and tick in, so show them when animation is off. */
+@media (prefers-reduced-motion: reduce) { .checks li { opacity: 1; } }

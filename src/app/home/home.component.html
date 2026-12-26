@@ -1,21 +1,22 @@
 <section class="hero hero-bg">
   <div class="container hero-grid">
     <div class="hero-copy" reveal>
-      <span class="eyebrow">Automation for glass, glazing &amp; windows</span>
-      <h1>Less admin for <span class="text-gradient">glass and glazing businesses.</span></h1>
+      <span class="eyebrow">Built by a former glazier</span>
+      <h1>Check every glass invoice <span class="text-gradient">before you pay it.</span></h1>
       <p class="lead">
-        We build software that does the paperwork for you. Supplier invoices matched to Xero
-        while you sleep, and every shower screen, pool fence and reglaze tracked from first call to paid.
+        Our software reads your supplier invoices overnight, matches them to your Xero purchase orders,
+        and checks for wrong m², price rises and duplicates. You approve each one before anything changes in Xero.
       </p>
       <div class="btn-row">
         <a class="btn btn-primary" [href]="demoLink">Book a demo</a>
-        <a class="btn btn-ghost" href="#products">See the products</a>
+        <a class="btn btn-ghost" routerLink="/invoice-reconciliation">See how it works</a>
       </div>
-      <p class="hero-note mono">Works with Xero &middot; Outlook &middot; Microsoft 365</p>
+      <p class="hero-price">Starting from <b>$50 per month</b></p>
+      <p class="hero-note mono">For glass and glazing businesses &middot; Works with Xero &middot; Outlook &middot; Microsoft 365</p>
     </div>
 
     <div class="feed-wrap" reveal="2"><div class="window feed" aria-label="Example of an overnight invoice run">
-      <div class="window-bar"><i></i><i></i><i></i><span>invoice-run &middot; 4:00 am</span></div>
+      <div class="window-bar"><i></i><i></i><i></i><span>example run &middot; 4:00 am</span></div>
       <ol class="feed-list mono">
         @for (line of feed; track line.t; let i = $index) {
           <li [class.done]="line.done" [class.hidden]="i >= shown" [attr.aria-hidden]="i >= shown">
@@ -31,10 +32,10 @@
 
 <section class="stats">
   <div class="container stats-grid">
-    <div reveal="0"><strong>0</strong><span>changes made in Xero without your approval</span></div>
-    <div reveal="1"><strong>1 click</strong><span>to review each invoice, with the PDF beside the PO</span></div>
-    <div reveal="2"><strong>4 am</strong><span>every day, invoices are read and matched for you</span></div>
-    <div reveal="3"><strong>1 board</strong><span>for every job, from enquiry to paid</span></div>
+    <div reveal="0"><strong>3 years</strong><span>as a glazier, before our founder built software for the trade</span></div>
+    <div reveal="1"><strong>0</strong><span>changes made in Xero without your approval</span></div>
+    <div reveal="2"><strong>4 am</strong><span>every day, new invoices are read and matched for you</span></div>
+    <div reveal="3"><strong>1 screen</strong><span>to review each invoice, with the PDF beside the PO</span></div>
   </div>
 </section>
 
@@ -42,22 +43,27 @@
   <div class="container">
     <div class="section-head" reveal>
       <span class="eyebrow">Products</span>
-      <h2>One catches the mistakes your suppliers make. One keeps every job on one board.</h2>
-      <p>Both were built inside a working Melbourne trade business, for the jobs that eat up the office's day.</p>
+      <h2>Start with your supplier invoices</h2>
+      <p>Made for glass businesses with someone in the office, purchase orders in Xero and a steady stream of supplier invoices.</p>
     </div>
 
     <div class="products">
       <a routerLink="/invoice-reconciliation" class="product card" reveal="1">
         <div class="product-copy">
           <span class="pill">Invoice Reconciliation for Xero</span>
-          <h3>Supplier invoices, matched to your purchase orders</h3>
-          <p>Reads invoices from your inbox, finds the PO in Xero, checks the maths and the prices, and waits for your one click.</p>
+          <h3>Supplier invoices checked against your purchase orders</h3>
+          <p>It picks up invoices from your inbox, finds the PO in Xero and flags what doesn't look right:</p>
+          <ul class="check-list">
+            <li><b>Wrong m²:</b> the area charged doesn't match the glass size</li>
+            <li><b>Price rises:</b> the rate is higher than that supplier's last one</li>
+            <li><b>Duplicates:</b> the same invoice has been sent twice</li>
+          </ul>
           <span class="more">Explore <span aria-hidden="true">&rarr;</span></span>
         </div>
         <div class="mini mini-recon" aria-hidden="true">
           <div class="row"><span class="mono">PO-1193</span><span>$66.83</span><span class="pill pill-ok">match</span></div>
-          <div class="row"><span class="mono">PO-1232</span><span>$412.50</span><span class="pill pill-ok">match</span></div>
-          <div class="row"><span class="mono">PO-1137</span><span>$1,208.90</span><span class="pill pill-warn">price</span></div>
+          <div class="row"><span class="mono">PO-1240</span><span>$412.50</span><span class="pill pill-bad">wrong m²</span></div>
+          <div class="row"><span class="mono">PO-1137</span><span>$1,208.90</span><span class="pill pill-warn">price rise</span></div>
           <div class="row"><span class="mono">&mdash;</span><span>$96.00</span><span class="pill pill-bad">no PO</span></div>
         </div>
       </a>
@@ -86,13 +92,13 @@
     <div class="section-head" reveal>
       <span class="eyebrow">How it works</span>
       <h2>Set up for you, on the systems you already use</h2>
-      <p>No new logins for your suppliers, no migration weekend. We connect to what you have and stay on call.</p>
+      <p>No new logins for your suppliers, no migration weekend. We connect to what you already have.</p>
     </div>
     <div class="grid-3 steps">
       <div class="card" reveal="1">
         <span class="step mono">01</span>
         <h3>We look at your week</h3>
-        <p>A short call to see where the admin time goes: invoices, quotes, scheduling, chasing payment.</p>
+        <p>A short call about your suppliers, how you raise purchase orders and who checks the invoices.</p>
       </div>
       <div class="card" reveal="2">
         <span class="step mono">02</span>
@@ -111,8 +117,8 @@
 <section class="section">
   <div class="container proof">
     <div reveal>
-      <span class="eyebrow">Built in the real world</span>
-      <h2>Built in a real trade business</h2>
+      <span class="eyebrow">Why us</span>
+      <h2>Built by a former glazier, in a real trade business</h2>
       <p class="lead">
         Both products started on the office desk of a busy Melbourne trade business. Supplier invoices,
         quotes, site visits, cash and card jobs: real paperwork, real suppliers, real edge cases.
@@ -120,14 +126,20 @@
       <ul class="check-list">
         <li>Invoice checks tested on real supplier invoices before they were switched on</li>
         <li>Every approve and reject is logged with who did it and why</li>
-        <li>Rules that can't read an invoice say so, instead of guessing</li>
+        <li>If it can't check an invoice's layout it doesn't guess, and you still review that invoice yourself</li>
       </ul>
     </div>
-    <div class="quote card" reveal="2">
-      <p>Your business is not a template. We build around how your office already works, then make the boring parts disappear.</p>
-      <div class="who">
-        <img src="logo no bg.png" alt="" width="44" height="44">
-        <div><b>Viral Panchal</b><span>Founder, The Viral Company</span></div>
+    <div class="quotes" reveal="2">
+      <figure class="quote card">
+        <blockquote>&ldquo;We have been using this for months now and it's seamless, it's easy to monitor/assign everything for everyone.&rdquo;</blockquote>
+        <figcaption>A Melbourne trade business using our software</figcaption>
+      </figure>
+      <div class="quote card">
+        <p>I spent three years as a glazier before building software for the trade.</p>
+        <div class="who">
+          <img src="logo no bg.png" alt="" width="44" height="44">
+          <div><b>Viral Panchal</b><span>Founder, The Viral Company</span></div>
+        </div>
       </div>
     </div>
   </div>
@@ -138,7 +150,7 @@
     <div class="cta-band" reveal>
       <span class="eyebrow">Free 30-minute demo</span>
       <h2>See it running on your own invoices</h2>
-      <p>Send us a couple of supplier invoices and we'll show you what the software makes of them. No obligation.</p>
+      <p>Send us a couple of supplier invoices and we'll show you what the software makes of them. No obligation. Pricing starts from $50 per month.</p>
       <div class="btn-row">
         <a class="btn btn-primary" [href]="demoLink">Book a demo</a>
         <a class="btn btn-ghost" routerLink="/about">Who's behind this</a>
