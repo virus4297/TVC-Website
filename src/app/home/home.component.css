@@ -2,7 +2,9 @@
 .hero-grid { display: grid; grid-template-columns: 1.05fr 1fr; gap: 56px; align-items: center; }
 .hero-copy h1 { margin-bottom: 22px; }
 .hero-copy .lead { margin-bottom: 32px; }
-.hero-note { margin-top: 26px; font-size: .8rem; color: var(--muted); letter-spacing: .02em; }
+.hero-price { margin: 22px 0 0; }
+.hero-price b { color: var(--ink); }
+.hero-note { margin-top: 10px; font-size: .8rem; color: var(--muted); letter-spacing: .02em; }
 
 .feed-list { list-style: none; margin: 0; padding: 16px 18px 20px; font-size: .8rem; }
 .feed-list li {
@@ -49,8 +51,11 @@
 
 .proof { display: grid; grid-template-columns: 1.15fr 1fr; gap: 56px; align-items: center; }
 .proof .lead { margin-bottom: 26px; }
-.quote { padding: 36px; }
-.quote p { font-size: 1.3rem; line-height: 1.5; color: var(--ink); letter-spacing: -0.01em; }
+.quotes { display: grid; gap: 20px; }
+.quote { padding: 36px; margin: 0; }
+.quote blockquote { margin: 0; }
+.quote figcaption { margin-top: 18px; color: var(--muted); font-size: .9rem; }
+.quote p, .quote blockquote { font-size: 1.3rem; line-height: 1.5; color: var(--ink); letter-spacing: -0.01em; }
 .who { display: flex; gap: 14px; align-items: center; margin-top: 26px; }
 .who img { width: 44px; height: 44px; border-radius: 50%; background: var(--brand-soft); }
 .who b { display: block; }
