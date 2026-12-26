@@ -7,12 +7,12 @@
 .feed-list { list-style: none; margin: 0; padding: 16px 18px 20px; font-size: .8rem; }
 .feed-list li {
   display: grid; grid-template-columns: 68px 1fr auto; gap: 10px; align-items: center;
-  padding: 9px 0; border-bottom: 1px dashed rgba(255,255,255,.06); color: var(--ink-2);
+  padding: 9px 0; border-bottom: 1px dashed var(--line); color: var(--ink-2);
   animation: pop-in .45s ease both;
 }
 .feed-list li:last-child { border-bottom: 0; }
 .feed-list b { color: var(--ink); font-weight: 600; }
-.feed-list .t { color: #5f5878; }
+.feed-list .t { color: var(--dim); }
 .feed-list .done { color: var(--ok); }
 .feed-list .done b { color: var(--ok); }
 
@@ -30,7 +30,7 @@
 .product p { color: var(--muted); }
 .more { color: var(--brand-2); font-weight: 600; }
 
-.mini { border: 1px solid var(--line); border-radius: 14px; background: #0d0b15; padding: 14px; }
+.mini { border: 1px solid var(--line); border-radius: 14px; background: var(--mini); padding: 14px; }
 .mini-recon .row {
   display: grid; grid-template-columns: 80px 1fr auto; gap: 10px; align-items: center;
   padding: 9px 6px; border-bottom: 1px solid var(--line); font-size: .85rem; color: var(--ink-2);
