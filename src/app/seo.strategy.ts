@@ -3,7 +3,7 @@ import { Meta, Title } from '@angular/platform-browser';
 import { RouterStateSnapshot, TitleStrategy } from '@angular/router';
 
 const DEFAULT_DESCRIPTION =
-  'Software for glass, glazing and window businesses in Australia: Invoice Reconciliation for Xero and the HubLink job board. Built by a developer with three years as a glazier.';
+  'Check every glass supplier invoice before you pay it: matched to your Xero purchase orders and checked for wrong m², price rises and duplicates. Built by a former glazier in Melbourne.';
 
 /** Sets the page title and meta description from each route. */
 @Injectable({ providedIn: 'root' })
