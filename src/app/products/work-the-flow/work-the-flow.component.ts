@@ -1,7 +1,6 @@
 import { Component, OnDestroy, OnInit } from '@angular/core';
 import { RouterModule } from '@angular/router';
 import { RevealDirective } from '../../motion/reveal.directive';
-import { mailto } from '../../site.config';
 
 interface Job { name: string; where: string; col: number; who?: string; tag?: 'hot' | 'due' | 'cash'; moved?: boolean; key?: string; }
 
@@ -15,7 +14,6 @@ const COLUMNS = ['Enquiry', 'Quoted', 'Scheduled', 'Today', 'Awaiting payment'];
   styleUrls: ['../product.css', './work-the-flow.component.css'],
 })
 export class WorkTheFlowComponent implements OnInit, OnDestroy {
-  demoLink = mailto('HubLink demo');
   columns = COLUMNS;
 
   // Example board for the hero illustration (made-up jobs). Cards move along on a loop.

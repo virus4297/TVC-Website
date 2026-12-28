@@ -2,6 +2,8 @@
 export const SITE = {
   name: 'The Viral Company',
   email: 'hello@theviralcompany.com.au',
+  /** Where the Book a demo form is sent (infra/demo-form). */
+  demoFormUrl: 'https://d3i1y629dd.execute-api.ap-southeast-1.amazonaws.com/demo',
   linkedin: 'https://www.linkedin.com/in/viralap97/',
   github: 'https://github.com/virus4297',
   location: 'Melbourne, Australia',
