@@ -108,3 +108,13 @@
   8% { background: rgba(139, 92, 246, .12); }
 }
 .hero .btn-primary { animation: pulse-ring 2.6s ease-out 1.5s infinite; }
+
+/* Smallest phones: stat headings stay on one line and the product cards fit */
+@media (max-width: 360px) {
+  .stats-grid strong { font-size: 1.25rem; }
+  .product { padding: 18px; }
+  .mini { padding: 10px; }
+  .mini-board { gap: 6px; }
+  .mini-board b { font-size: .6rem; letter-spacing: 0; }
+  .mini-recon .row { grid-template-columns: auto 1fr auto; gap: 8px; padding: 9px 2px; font-size: .78rem; }
+}
