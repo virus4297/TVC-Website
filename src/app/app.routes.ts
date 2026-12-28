@@ -23,7 +23,7 @@ export const routes: Routes = [
   {
     path: 'about',
     title: 'About',
-    data: { description: 'The Viral Company is a Melbourne software business building automation for glass and glazing businesses, run by a developer with three years as a glazier.' },
+    data: { description: 'The Viral Company is a Melbourne software business building automation for glass and glazing businesses, run by a glazier and developer who still works in the industry.' },
     loadComponent: () => import('./about/about.component').then(m => m.AboutComponent),
   },
   { path: 'developer', redirectTo: 'about' },

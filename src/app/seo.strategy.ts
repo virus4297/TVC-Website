@@ -3,7 +3,7 @@ import { Meta, Title } from '@angular/platform-browser';
 import { RouterStateSnapshot, TitleStrategy } from '@angular/router';
 
 const DEFAULT_DESCRIPTION =
-  'Check every glass supplier invoice before you pay it: matched to your Xero purchase orders and checked for wrong m², price rises and duplicates. Built by a former glazier in Melbourne.';
+  'Check every glass supplier invoice before you pay it: matched to your Xero purchase orders and checked for wrong m², price rises and duplicates. Built in Melbourne by a glazier who still works in the industry.';
 
 /** Sets the page title and meta description from each route. */
 @Injectable({ providedIn: 'root' })
