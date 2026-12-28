@@ -1,0 +1,52 @@
+<section class="hero-bg book">
+  <div class="container book-grid">
+    <div class="intro">
+      <span class="eyebrow">Free 30-minute demo</span>
+      <h1>Book a <span class="text-gradient">demo</span></h1>
+      <p class="lead">Leave your number and tell us what eats up your week. No obligation.</p>
+    </div>
+
+    <div class="card">
+      @if (state === 'sent') {
+        <div class="thanks" role="status">
+          <h2>Thanks, I'll be in touch</h2>
+          <p>Your request has been sent.</p>
+        </div>
+      } @else {
+        <form [formGroup]="form" (ngSubmit)="send()" novalidate>
+          <label for="name">Name</label>
+          <input id="name" type="text" formControlName="name" autocomplete="name" maxlength="100" required
+                 [attr.aria-invalid]="invalid('name')" aria-describedby="name-error">
+          <p class="error" id="name-error">@if (invalid('name')) { Please enter your name. }</p>
+
+          <label for="business">Business</label>
+          <input id="business" type="text" formControlName="business" autocomplete="organization" maxlength="120" required
+                 [attr.aria-invalid]="invalid('business')" aria-describedby="business-error">
+          <p class="error" id="business-error">@if (invalid('business')) { Please enter your business name. }</p>
+
+          <label for="phone">Phone</label>
+          <input id="phone" type="tel" formControlName="phone" autocomplete="tel" maxlength="30" required
+                 [attr.aria-invalid]="invalid('phone')" aria-describedby="phone-error">
+          <p class="error" id="phone-error">@if (invalid('phone')) { Please enter a phone number we can call. }</p>
+
+          <label for="week">What eats up your week?</label>
+          <textarea id="week" formControlName="week" rows="4" maxlength="1000"></textarea>
+
+          <div class="extra" aria-hidden="true">
+            <label for="website">Leave this empty</label>
+            <input id="website" type="text" formControlName="website" tabindex="-1" autocomplete="off">
+          </div>
+
+          <button class="btn btn-primary" type="submit" [disabled]="state === 'sending'">
+            {{ state === 'sending' ? 'Sending…' : 'Send' }}
+          </button>
+          <div role="alert">
+            @if (state === 'failed') {
+              <p class="failed">That didn't send. Please try again, or email <a [href]="emailLink">{{ site.email }}</a>.</p>
+            }
+          </div>
+        </form>
+      }
+    </div>
+  </div>
+</section>
