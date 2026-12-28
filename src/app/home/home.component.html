@@ -2,10 +2,10 @@
   <div class="container hero-grid">
     <div class="hero-copy" reveal>
       <span class="eyebrow">Built by a glazier</span>
-      <h1>Check every glass invoice <span class="text-gradient">before you pay it.</span></h1>
+      <h1>Run your glass business <span class="text-gradient">from home, on your phone.</span></h1>
       <p class="lead">
-        Our software reads your supplier invoices overnight, matches them to your Xero purchase orders,
-        and checks for wrong m², price rises and duplicates. You approve each one before anything changes in Xero.
+        We streamline how your office works and automate the paperwork. See where every job is up to
+        and approve supplier invoices, without driving in to the office.
       </p>
       <div class="btn-row">
         <a class="btn btn-primary" [href]="demoLink">Book a demo</a>
@@ -83,6 +83,36 @@
           <div class="col"><b>Paid</b><i></i><i></i></div>
         </div>
       </a>
+    </div>
+  </div>
+</section>
+
+<section class="section anywhere-section">
+  <div class="container anywhere">
+    <div class="phone" aria-label="Example of a morning on your phone" reveal>
+      <div class="phone-top mono"><span>example</span><span>7:10 am</span></div>
+      <p class="phone-title">This morning</p>
+      <div class="phone-card">
+        <span class="pill pill-warn">Email: 3 invoices waiting</span>
+        <div class="phone-row"><b>Acme Glass Supplies</b><span class="mono">$66.83</span></div>
+        <p>Matches PO-1193. Nothing changes in Xero until you approve.</p>
+        <span class="phone-btn">Review</span>
+      </div>
+      <div class="phone-card">
+        <span class="pill pill-accent">HubLink: today's jobs</span>
+        <div class="phone-row"><b>Pool fence, Berwick</b><span class="mono">Sam</span></div>
+        <div class="phone-row"><b>Shower screen, Kew</b><span class="mono">$480 owing</span></div>
+      </div>
+    </div>
+    <div reveal="1">
+      <span class="eyebrow">For the owner</span>
+      <h2>Know what's happening without being in the office</h2>
+      <ul class="check-list">
+        <li><b>See every job.</b> HubLink works in your phone's browser. See where each job is up to, who's on it and what's still owing, then move it along or add a note.</li>
+        <li><b>Approve supplier invoices.</b> You get an email when some are waiting. Open it, check the invoice against the order and approve.</li>
+        <li><b>Take the routine work off your desk.</b> If a job repeats every day, we'll look at how to streamline or automate it.</li>
+      </ul>
+      <a routerLink="/about" class="more">See what else we automate <span aria-hidden="true">&rarr;</span></a>
     </div>
   </div>
 </section>
