@@ -1,8 +1,18 @@
-import { Component, OnDestroy, OnInit } from '@angular/core';
+import { AfterViewInit, Component, ElementRef, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { RouterModule } from '@angular/router';
 import { RevealDirective } from '../../motion/reveal.directive';
 
 interface Job { name: string; where: string; col: number; who?: string; tag?: 'hot' | 'due' | 'cash'; moved?: boolean; key?: string; }
+
+// The stages in the hero timeline. The video beside it uses the same six.
+const STAGES = [
+  { name: 'Enquiry', text: 'A job comes in' },
+  { name: 'Quote', text: 'Send the price' },
+  { name: 'Booked', text: 'Your crew gets an alert' },
+  { name: 'On site', text: 'Job done in one tap' },
+  { name: 'Invoice', text: 'Text it to the customer' },
+  { name: 'Paid', text: 'Job closed' },
+];
 
 const COLUMNS = ['Enquiry', 'Quoted', 'Scheduled', 'Today', 'Awaiting payment'];
 
@@ -13,10 +23,15 @@ const COLUMNS = ['Enquiry', 'Quoted', 'Scheduled', 'Today', 'Awaiting payment'];
   templateUrl: './work-the-flow.component.html',
   styleUrls: ['../product.css', './work-the-flow.component.css'],
 })
-export class WorkTheFlowComponent implements OnInit, OnDestroy {
+export class WorkTheFlowComponent implements OnInit, AfterViewInit, OnDestroy {
+  stages = STAGES;
+  playing = false;
+  @ViewChild('pipelineVideo') private video!: ElementRef<HTMLVideoElement>;
+  private reducedMotion = !!window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
+
   columns = COLUMNS;
 
-  // Example board for the hero illustration (made-up jobs). Cards move along on a loop.
+  // Example board illustration (made-up jobs). Cards move along on a loop.
   jobs: Job[] = ([
     { name: 'Shower screen', where: 'Dandenong', col: 0 },
     { name: 'Broken window', where: 'Springvale', col: 0, tag: 'hot' },
@@ -39,8 +54,22 @@ export class WorkTheFlowComponent implements OnInit, OnDestroy {
   }
 
   ngOnInit() {
-    if (window.matchMedia?.('(prefers-reduced-motion: reduce)').matches) return;
+    if (this.reducedMotion) return;
     this.timer = setInterval(() => this.advance(), 2200);
+  }
+
+  ngAfterViewInit() {
+    if (!this.reducedMotion) this.play();
+  }
+
+  toggleVideo() {
+    if (this.playing) this.video.nativeElement.pause();
+    else this.play();
+  }
+
+  private play() {
+    // Browsers can refuse to autoplay, such as in low power mode. The cover and play button stay.
+    this.video.nativeElement.play().catch(() => {});
   }
 
   private advance() {
