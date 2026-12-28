@@ -118,3 +118,20 @@
   .mini-board b { font-size: .6rem; letter-spacing: 0; }
   .mini-recon .row { grid-template-columns: auto 1fr auto; gap: 8px; padding: 9px 2px; font-size: .78rem; }
 }
+
+/* Phone preview beside the owner's benefits */
+.anywhere-section { padding-top: 0; }
+.anywhere { display: grid; grid-template-columns: 340px 1fr; gap: 72px; align-items: center; justify-content: center; }
+.anywhere .check-list b { color: var(--ink); }
+.phone {
+  width: 100%; max-width: 320px; margin: 0 auto; padding: 18px 16px 26px;
+  border: 8px solid var(--line-2); border-radius: 38px; background: var(--window); box-shadow: var(--window-shadow);
+}
+.phone-top { display: flex; justify-content: space-between; font-size: .72rem; color: var(--muted); padding: 0 6px; }
+.phone-title { font-size: 1.35rem; font-weight: 750; color: var(--ink); margin: 18px 6px 12px; }
+.phone-card { border: 1px solid var(--line); border-radius: 16px; background: var(--mini); padding: 14px; margin-top: 12px; }
+.phone-card p { font-size: .84rem; color: var(--muted); margin: 4px 0 12px; }
+.phone-row { display: flex; justify-content: space-between; gap: 10px; margin-top: 10px; font-size: .9rem; color: var(--ink-2); }
+.phone-row b { color: var(--ink); font-weight: 600; }
+.phone-btn { display: block; text-align: center; padding: 9px; border-radius: 10px; background: var(--btn); color: #fff; font-weight: 650; font-size: .9rem; }
+@media (max-width: 980px) { .anywhere { grid-template-columns: 1fr; gap: 40px; } }
