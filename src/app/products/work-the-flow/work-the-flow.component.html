@@ -1,34 +1,33 @@
 <section class="p-hero hero-bg">
   <div class="container hub-hero">
-    <div class="hub-copy" reveal>
-      <span class="eyebrow">HubLink</span>
-      <h1>Run your glass business <span class="text-gradient">from your phone.</span></h1>
-      <p class="lead">See every job, know what your crew needs and send the invoice, from home or from site.</p>
-      <div class="btn-row">
-        <a class="btn btn-primary" routerLink="/book-a-demo">Book a demo</a>
-        <a class="btn btn-ghost" [routerLink]="[]" fragment="features">What it does</a>
+    <div class="hub-copy">
+      <div reveal>
+        <span class="eyebrow">HubLink</span>
+        <h1>One pipeline. <span class="line">Enquiry to paid.</span> <span class="line text-gradient">On your phone.</span></h1>
+        <p class="lead">Every job moves along one clear line, so you always know what's next.</p>
+        <div class="btn-row">
+          <a class="btn btn-primary" routerLink="/book-a-demo">Book a demo</a>
+          <a class="btn btn-ghost" [routerLink]="[]" fragment="features">What it does</a>
+        </div>
+        <p class="meta mono">Works on any phone or computer &middot; Outlook &middot; Xero &middot; Microsoft sign-in for the office</p>
       </div>
-      <p class="meta mono">Works on any phone or computer &middot; Outlook &middot; Xero &middot; Microsoft sign-in for the office</p>
+      <ol class="pipeline" aria-label="How a job moves through HubLink">
+        @for (stage of stages; track stage.name; let i = $index) {
+          <li [style.--i]="i"><b>{{ stage.name }}</b><span>{{ stage.text }}</span></li>
+        }
+      </ol>
     </div>
 
-    <!-- The 30-second phone recording goes in this frame, in place of the example jobs. -->
-    <div class="phone" aria-label="Example of HubLink on a phone" reveal="2">
-      <div class="phone-top mono"><span>example</span><span>7:10 am</span></div>
-      <p class="phone-title">Today</p>
-      <div class="phone-card alert">
-        <span class="pill pill-bad">Wrong glass</span>
-        <div class="phone-row"><b>Shower screen, Kew</b><span class="avatar">AK</span></div>
-        <p>Door panel is 10 mm too wide.</p>
-      </div>
-      <div class="phone-card">
-        <span class="pill pill-accent">9:00 am</span>
-        <div class="phone-row"><b>Pool fence, Berwick</b><span class="avatar">JS</span></div>
-      </div>
-      <div class="phone-card">
-        <span class="pill pill-ok">Job done</span>
-        <div class="phone-row"><b>Splashback, Clayton</b><span class="mono">$640</span></div>
-        <span class="phone-btn">Text the invoice</span>
-      </div>
+    <div class="pipeline-video" reveal="2">
+      <video #pipelineVideo src="assets/hublink-pipeline-30s.mp4" poster="assets/hublink-pipeline-cover.jpg"
+             width="720" height="1280" [muted]="true" loop playsinline preload="metadata"
+             (play)="playing = true" (pause)="playing = false"
+             aria-label="Silent 30-second video of an example job in HubLink on a phone, from enquiry to paid"></video>
+      <button type="button" class="video-toggle" (click)="toggleVideo()" [attr.aria-label]="playing ? 'Pause video' : 'Play video'">
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+          @if (playing) { <path d="M7 5h4v14H7zM13 5h4v14h-4z"/> } @else { <path d="M8 5v14l11-7z"/> }
+        </svg>
+      </button>
     </div>
   </div>
 </section>

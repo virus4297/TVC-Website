@@ -39,15 +39,58 @@
 .col-head .count { transition: background .3s ease; }
 .jp-log li:first-child { animation: pop-in .6s ease both; }
 
-.hub-hero { display: grid; grid-template-columns: 1.2fr 1fr; gap: 56px; align-items: center; }
+.hub-hero { display: grid; grid-template-columns: minmax(0, 1fr) 330px; gap: 64px; align-items: center; }
+.hub-copy h1 .line { display: block; }
 .hub-copy .lead { margin-bottom: 32px; }
 .hub-copy .meta { margin-top: 22px; font-size: .8rem; color: var(--muted); }
-.phone-row { align-items: center; }
-.phone .alert { border-color: var(--bad); }
-.phone .alert p { margin: 4px 0 0; }
-.phone-card .phone-btn { margin-top: 12px; }
 .crew { margin: 0; }
 .crew li:last-child { margin-bottom: 0; }
 .crew.check-list { padding: 28px; }
 .more-features { margin-top: 48px; }
-@media (max-width: 900px) { .hub-hero { grid-template-columns: 1fr; gap: 44px; } }
+
+/* Hero timeline. Each stage rests lit; the animations hold it unlit until its turn. */
+.pipeline { --step: .55s; list-style: none; margin: 40px 0 0; padding: 0; display: grid; grid-template-columns: repeat(6, 1fr); }
+.pipeline li { position: relative; display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 40px 4px 0; text-align: center; }
+.pipeline b { color: var(--ink); font-size: .92rem; }
+.pipeline span { color: var(--muted); font-size: .8rem; line-height: 1.35; }
+.pipeline li::before {
+  content: ""; position: absolute; z-index: 1; top: 0; left: 50%; width: 28px; height: 28px; margin-left: -14px; border-radius: 50%;
+  border: 2px solid var(--brand); background: var(--brand) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='%23fff'%3E%3Cpath d='M8.1 13.4 4.7 10l-1.2 1.2 4.6 4.6 9.4-9.4-1.2-1.2z'/%3E%3C/svg%3E") center / 16px no-repeat;
+  animation: stage-lit .4s ease calc(.4s + var(--i) * var(--step)) backwards;
+}
+.pipeline li:not(:first-child)::after {
+  content: ""; position: absolute; top: 13px; left: -50%; width: 100%; height: 2px;
+  background: linear-gradient(var(--brand), var(--brand)) left top / 100% 100% no-repeat, var(--line-2);
+  animation: line-across .4s ease calc(var(--i) * var(--step)) backwards;
+}
+.pipeline b { animation: label-lit .4s ease calc(.4s + var(--i) * var(--step)) backwards; }
+@keyframes stage-lit {
+  0% { background-color: var(--bg-2); background-size: 0; border-color: var(--line-2); }
+  60% { box-shadow: 0 0 0 7px var(--brand-soft); }
+}
+@keyframes line-across { from { background-size: 0 100%, auto; } }
+@keyframes line-down { from { background-size: 100% 0, auto; } }
+@keyframes label-lit { from { color: var(--muted); } }
+
+.pipeline-video { position: relative; width: 100%; max-width: 330px; justify-self: center; }
+.pipeline-video video { display: block; width: 100%; height: auto; border-radius: 24px; border: 1px solid var(--line); box-shadow: var(--window-shadow); }
+.video-toggle {
+  position: absolute; right: 12px; bottom: 12px; width: 44px; height: 44px; border-radius: 50%; padding: 0; cursor: pointer;
+  display: grid; place-items: center; color: var(--ink); background: var(--window); border: 1px solid var(--line-2);
+}
+.video-toggle svg { width: 22px; height: 22px; }
+
+@media (max-width: 900px) { .hub-hero { grid-template-columns: minmax(0, 1fr); gap: 44px; } }
+/* Six labels and their captions don't fit one row on a phone, so the line runs down instead. */
+@media (max-width: 620px) {
+  .pipeline { grid-template-columns: 1fr; }
+  .pipeline li { align-items: flex-start; gap: 0; padding: 2px 0 20px 44px; text-align: left; }
+  .pipeline li:last-child { padding-bottom: 0; }
+  .pipeline li::before { left: 0; margin-left: 0; }
+  .pipeline li:not(:first-child)::after { top: auto; bottom: calc(100% - 2px); left: 13px; width: 2px; height: 42px; animation-name: line-down; }
+  .pipeline b { font-size: 1rem; }
+  .pipeline span { font-size: .9rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .pipeline li::before, .pipeline li:not(:first-child)::after, .pipeline b { animation: none; }
+}
