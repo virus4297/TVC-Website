@@ -38,3 +38,16 @@
 }
 .col-head .count { transition: background .3s ease; }
 .jp-log li:first-child { animation: pop-in .6s ease both; }
+
+.hub-hero { display: grid; grid-template-columns: 1.2fr 1fr; gap: 56px; align-items: center; }
+.hub-copy .lead { margin-bottom: 32px; }
+.hub-copy .meta { margin-top: 22px; font-size: .8rem; color: var(--muted); }
+.phone-row { align-items: center; }
+.phone .alert { border-color: var(--bad); }
+.phone .alert p { margin: 4px 0 0; }
+.phone-card .phone-btn { margin-top: 12px; }
+.crew { margin: 0; }
+.crew li:last-child { margin-bottom: 0; }
+.crew.check-list { padding: 28px; }
+.more-features { margin-top: 48px; }
+@media (max-width: 900px) { .hub-hero { grid-template-columns: 1fr; gap: 44px; } }

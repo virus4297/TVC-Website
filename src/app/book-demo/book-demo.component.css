@@ -1,0 +1,22 @@
+.book { padding: 72px 0 110px; }
+.book-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 56px; align-items: start; }
+.intro { padding-top: 20px; }
+form { display: flex; flex-direction: column; }
+label { font-weight: 600; color: var(--ink); margin-bottom: 6px; }
+input, textarea {
+  width: 100%; padding: 12px 14px; font: inherit; color: var(--ink); background: var(--bg);
+  border: 1px solid var(--line-2); border-radius: 12px;
+}
+textarea { resize: vertical; margin-bottom: 22px; }
+input:focus-visible, textarea:focus-visible { outline: 2px solid var(--brand); outline-offset: 1px; }
+input[aria-invalid="true"] { border-color: var(--bad); }
+.error { min-height: 1.5em; margin: 4px 0 8px; font-size: .88rem; color: var(--bad); }
+.failed { margin: 16px 0 0; color: var(--bad); }
+.btn[disabled] { opacity: .7; cursor: default; }
+.extra { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+.thanks { padding: 40px 0; text-align: center; }
+@media (max-width: 900px) {
+  .book { padding: 40px 0 72px; }
+  .book-grid { grid-template-columns: 1fr; gap: 28px; }
+  .intro { padding-top: 0; }
+}

@@ -1,0 +1,163 @@
+AWSTemplateFormatVersion: '2010-09-09'
+Description: Receives the website's Book a demo form and emails each request with Amazon SES.
+
+Parameters:
+  Sender:
+    Type: String
+    Default: hello@theviralcompany.com.au
+    Description: Address on a domain verified in SES in this region.
+  SendTo:
+    Type: String
+    NoEcho: true
+    Description: Inbox that receives the requests.
+
+Resources:
+  Role:
+    Type: AWS::IAM::Role
+    Properties:
+      AssumeRolePolicyDocument:
+        Version: '2012-10-17'
+        Statement:
+          - Effect: Allow
+            Principal: {Service: lambda.amazonaws.com}
+            Action: sts:AssumeRole
+      Policies:
+        - PolicyName: send-and-log
+          PolicyDocument:
+            Version: '2012-10-17'
+            Statement:
+              - Effect: Allow
+                Action: ses:SendEmail
+                Resource: !Sub arn:aws:ses:${AWS::Region}:${AWS::AccountId}:identity/*
+                Condition:
+                  StringEquals: {'ses:FromAddress': !Ref Sender}
+              - Effect: Allow
+                Action: [logs:CreateLogStream, logs:PutLogEvents]
+                Resource: !Sub arn:aws:logs:${AWS::Region}:${AWS::AccountId}:log-group:/aws/lambda/${AWS::StackName}:*
+
+  Logs:
+    Type: AWS::Logs::LogGroup
+    Properties:
+      LogGroupName: !Sub /aws/lambda/${AWS::StackName}
+      RetentionInDays: 30
+
+  Handler:
+    Type: AWS::Lambda::Function
+    DependsOn: Logs
+    Properties:
+      FunctionName: !Ref AWS::StackName
+      Runtime: python3.13
+      Handler: index.handler
+      Role: !GetAtt Role.Arn
+      Timeout: 15
+      Environment:
+        Variables:
+          SENDER: !Ref Sender
+          SEND_TO: !Ref SendTo
+      Code:
+        ZipFile: |
+          import base64
+          import json
+          import os
+          import re
+
+          import boto3
+
+          LIMITS = {"name": 100, "business": 120, "phone": 30, "week": 1000}
+          LINK = re.compile(r"https?://|www\.|\[url", re.I)
+
+
+          def reply(status):
+              return {"statusCode": status, "headers": {"Content-Type": "application/json"},
+                      "body": json.dumps({"ok": status == 200})}
+
+
+          def read(event):
+              body = event.get("body") or ""
+              if event.get("isBase64Encoded"):
+                  body = base64.b64decode(body).decode("utf-8")
+              if len(body) > 8000:
+                  raise ValueError("too long")
+              data = json.loads(body)
+              if not isinstance(data, dict):
+                  raise ValueError("not a form")
+              return data
+
+
+          def handler(event, context):
+              try:
+                  data = read(event)
+                  form = {k: str(data.get(k) or "").strip() for k in LIMITS}
+                  seconds = float(data.get("seconds") or 0)
+              except (ValueError, TypeError):
+                  return reply(400)
+
+              # Look successful to bots, so they don't learn what gave them away.
+              if data.get("website") or seconds < 2:
+                  print("Dropped as spam")
+                  return reply(200)
+
+              digits = len(re.sub(r"\D", "", form["phone"]))
+              if (not form["name"] or not form["business"] or not 8 <= digits <= 15
+                      or any(len(form[k]) > n for k, n in LIMITS.items())):
+                  return reply(400)
+
+              # One line each, so nobody can fake extra lines or headers.
+              one = {k: " ".join(form[k].split()) for k in ("name", "business", "phone")}
+              mark = "[Possible spam] " if LINK.search(" ".join(form.values())) else ""
+              text = (f"Name: {one['name']}\nBusiness: {one['business']}\nPhone: {one['phone']}\n\n"
+                      f"What eats up your week?\n{form['week'] or '(left blank)'}\n\n"
+                      "Sent from the Book a demo form on theviralcompany.com.au")
+              try:
+                  boto3.client("sesv2").send_email(
+                      FromEmailAddress=os.environ["SENDER"],
+                      Destination={"ToAddresses": [os.environ["SEND_TO"]]},
+                      Content={"Simple": {
+                          "Subject": {"Data": f"{mark}Demo request: {one['business']}", "Charset": "UTF-8"},
+                          "Body": {"Text": {"Data": text, "Charset": "UTF-8"}}}})
+              except Exception as error:
+                  print("Not sent:", type(error).__name__)
+                  return reply(502)
+              print("Sent")
+              return reply(200)
+
+  Api:
+    Type: AWS::ApiGatewayV2::Api
+    Properties:
+      Name: !Ref AWS::StackName
+      ProtocolType: HTTP
+      CorsConfiguration:
+        AllowOrigins: ['https://www.theviralcompany.com.au', 'https://theviralcompany.com.au']
+        AllowMethods: [POST]
+        AllowHeaders: [content-type]
+  Integration:
+    Type: AWS::ApiGatewayV2::Integration
+    Properties:
+      ApiId: !Ref Api
+      IntegrationType: AWS_PROXY
+      IntegrationUri: !GetAtt Handler.Arn
+      PayloadFormatVersion: '2.0'
+  Route:
+    Type: AWS::ApiGatewayV2::Route
+    Properties:
+      ApiId: !Ref Api
+      RouteKey: POST /demo
+      Target: !Sub integrations/${Integration}
+  Stage:
+    Type: AWS::ApiGatewayV2::Stage
+    Properties:
+      ApiId: !Ref Api
+      StageName: $default
+      AutoDeploy: true
+      DefaultRouteSettings: {ThrottlingBurstLimit: 5, ThrottlingRateLimit: 0.2}
+  Permission:
+    Type: AWS::Lambda::Permission
+    Properties:
+      FunctionName: !Ref Handler
+      Action: lambda:InvokeFunction
+      Principal: apigateway.amazonaws.com
+      SourceArn: !Sub arn:aws:execute-api:${AWS::Region}:${AWS::AccountId}:${Api}/*/*/demo
+
+Outputs:
+  FormUrl:
+    Value: !Sub https://${Api}.execute-api.${AWS::Region}.amazonaws.com/demo

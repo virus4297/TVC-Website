@@ -1,6 +1,5 @@
 import { Component, OnDestroy, OnInit } from '@angular/core';
 import { RouterModule } from '@angular/router';
-import { mailto } from '../site.config';
 import { RevealDirective } from '../motion/reveal.directive';
 
 interface FeedLine { t: string; html: string; pill?: string; kind?: 'ok' | 'warn' | 'bad'; done?: boolean; }
@@ -13,8 +12,6 @@ interface FeedLine { t: string; html: string; pill?: string; kind?: 'ok' | 'warn
   styleUrl: './home.component.css',
 })
 export class HomeComponent implements OnInit, OnDestroy {
-  demoLink = mailto('Product demo');
-
   // Example overnight run (made-up invoices) that types itself out on a loop.
   feed: FeedLine[] = [
     { t: '04:00:02', html: 'Scanned inbox: <b>6 new supplier invoices</b>' },

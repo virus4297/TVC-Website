@@ -1,6 +1,6 @@
 import { Component, HostListener, inject } from '@angular/core';
 import { RouterModule } from '@angular/router';
-import { SITE, mailto } from '../site.config';
+import { SITE } from '../site.config';
 import { ThemeService } from '../theme.service';
 
 @Component({
@@ -13,7 +13,6 @@ import { ThemeService } from '../theme.service';
 export class NavComponent {
   site = SITE;
   theme = inject(ThemeService);
-  demoLink = mailto('Product demo');
   open = false;
   scrolled = false;
 

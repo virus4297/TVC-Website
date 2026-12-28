@@ -13,13 +13,19 @@ export const routes: Routes = [
   },
   {
     path: 'hublink',
-    title: 'HubLink job board for glaziers',
-    data: { description: 'HubLink is a job board for glass, glazing and other trade businesses: every job from first call to paid, Outlook calendar sync, job pages, receipts and tax invoices.' },
+    title: 'HubLink: run your glass business from your phone',
+    data: { description: 'Jobs, crew, customer texts and invoices on your phone. Built in Melbourne by a glazier who still works in the industry.' },
     loadComponent: () => import('./products/work-the-flow/work-the-flow.component').then(m => m.WorkTheFlowComponent),
   },
   // Old addresses from before the rename to HubLink.
   { path: 'workTheFlow', redirectTo: 'hublink' },
   { path: 'workflow', redirectTo: 'hublink' },
+  {
+    path: 'book-a-demo',
+    title: 'Book a demo',
+    data: { description: 'Book a free 30-minute demo of Invoice Reconciliation for Xero or HubLink.' },
+    loadComponent: () => import('./book-demo/book-demo.component').then(m => m.BookDemoComponent),
+  },
   {
     path: 'about',
     title: 'About',
