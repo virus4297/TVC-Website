@@ -7,7 +7,7 @@ export const routes: Routes = [
   },
   {
     path: 'invoice-reconciliation',
-    title: 'Invoice Reconciliation for Xero',
+    title: 'Invoice Reconciliation',
     data: { description: 'Glass supplier invoices read from your inbox, matched to Xero purchase orders and checked for wrong m², price rises and duplicates. Nothing is written to Xero until you approve.' },
     loadComponent: () => import('./products/invoice-reconciliation/invoice-reconciliation.component').then(m => m.InvoiceReconciliationComponent),
   },
@@ -23,7 +23,7 @@ export const routes: Routes = [
   {
     path: 'book-a-demo',
     title: 'Book a demo',
-    data: { description: 'Book a free 30-minute demo of Invoice Reconciliation for Xero or HubLink.' },
+    data: { description: 'Book a free 30-minute demo of Invoice Reconciliation or HubLink.' },
     loadComponent: () => import('./book-demo/book-demo.component').then(m => m.BookDemoComponent),
   },
   {
