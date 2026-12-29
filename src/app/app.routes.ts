@@ -7,7 +7,7 @@ export const routes: Routes = [
   },
   {
     path: 'invoice-reconciliation',
-    title: 'Invoice Reconciliation',
+    title: 'Invoice Reconciliation: works with Xero',
     data: { description: 'Glass supplier invoices read from your inbox, matched to Xero purchase orders and checked for wrong m², price rises and duplicates. Nothing is written to Xero until you approve.' },
     loadComponent: () => import('./products/invoice-reconciliation/invoice-reconciliation.component').then(m => m.InvoiceReconciliationComponent),
   },

@@ -76,3 +76,5 @@
 
 /* The checks start hidden and tick in, so show them when animation is off. */
 @media (prefers-reduced-motion: reduce) { .checks li { opacity: 1; } }
+
+.works-with { margin: 0 0 16px; }
