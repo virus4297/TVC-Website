@@ -1,7 +1,7 @@
 /** One place for details that appear on many pages. */
 export const SITE = {
   name: 'The Viral Company',
-  email: 'viral1997@gmail.com',
+  email: 'hello@theviralcompany.com.au',
   /** Where the Book a demo form is sent (infra/demo-form). */
   demoFormUrl: 'https://d3i1y629dd.execute-api.ap-southeast-1.amazonaws.com/demo',
   linkedin: 'https://www.linkedin.com/in/viralap97/',
